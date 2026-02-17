@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Жизнь тикета на WB — от создания до закрытия</title>
+    <meta
+      name="description"
+      content="Интерактивный сайт о полном жизненном цикле тикета (билета) в поддержке WB: статусы, SLA, роли, метрики и частые ошибки."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body id="top">
+    <header class="hero">
+      <nav class="container nav">
+        <a class="logo" href="#top">WB Ticket Life</a>
+        <a class="button ghost" href="#flow">Смотреть цикл</a>
+      </nav>
+
+      <div class="container hero-content">
+        <p class="eyebrow">Служба поддержки · Wildberries</p>
+        <h1>Жизнь тикета на WB:<br />от «помогите» до «вопрос решён»</h1>
+        <p class="lead">
+          Коротко, понятно и красиво: как тикет проходит весь путь — создание,
+          приоритезация, работа, эскалации, решение и закрытие.
+        </p>
+
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="value">7</span>
+            <span class="label">основных этапов</span>
+          </div>
+          <div class="stat">
+            <span class="value">24/7</span>
+            <span class="label">мониторинг очереди</span>
+          </div>
+          <div class="stat">
+            <span class="value">SLA</span>
+            <span class="label">контроль времени ответа</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="flow" class="section container">
+        <div class="section-head">
+          <h2>Полный цикл тикета</h2>
+          <p>Нажимай на этап, чтобы увидеть смысл, риск и результат.</p>
+        </div>
+
+        <div class="timeline" role="tablist" aria-label="Этапы жизненного цикла тикета">
+          <button class="stage active" type="button" data-stage="0" role="tab" aria-selected="true" aria-controls="stage-card" id="tab-0">
+            <span class="dot"></span>
+            <span class="name">1. Создание</span>
+          </button>
+          <button class="stage" type="button" data-stage="1" role="tab" aria-selected="false" aria-controls="stage-card" id="tab-1">
+            <span class="dot"></span>
+            <span class="name">2. Триаж</span>
+          </button>
+          <button class="stage" type="button" data-stage="2" role="tab" aria-selected="false" aria-controls="stage-card" id="tab-2">
+            <span class="dot"></span>
+            <span class="name">3. В работе</span>
+          </button>
+          <button class="stage" type="button" data-stage="3" role="tab" aria-selected="false" aria-controls="stage-card" id="tab-3">
+            <span class="dot"></span>
+            <span class="name">4. Эскалация</span>
+          </button>
+          <button class="stage" type="button" data-stage="4" role="tab" aria-selected="false" aria-controls="stage-card" id="tab-4">
+            <span class="dot"></span>
+            <span class="name">5. Решение</span>
+          </button>
+          <button class="stage" type="button" data-stage="5" role="tab" aria-selected="false" aria-controls="stage-card" id="tab-5">
+            <span class="dot"></span>
+            <span class="name">6. Подтверждение</span>
+          </button>
+          <button class="stage" type="button" data-stage="6" role="tab" aria-selected="false" aria-controls="stage-card" id="tab-6">
+            <span class="dot"></span>
+            <span class="name">7. Закрытие</span>
+          </button>
+        </div>
+
+        <article class="stage-card" id="stage-card" aria-live="polite" role="tabpanel" tabindex="0" aria-labelledby="tab-0">
+          <h3 id="stage-title">Создание тикета</h3>
+          <p id="stage-text"></p>
+          <ul id="stage-points"></ul>
+        </article>
+      </section>
+
+      <section class="section alt">
+        <div class="container kpi-grid">
+          <div class="kpi">
+            <h3>MTTA</h3>
+            <p>Среднее время до первого ответа клиенту.</p>
+          </div>
+          <div class="kpi">
+            <h3>MTTR</h3>
+            <p>Среднее время до полного решения проблемы.</p>
+          </div>
+          <div class="kpi">
+            <h3>Reopen Rate</h3>
+            <p>Доля повторно открытых тикетов после «решено».</p>
+          </div>
+          <div class="kpi">
+            <h3>SLA Breach</h3>
+            <p>Процент тикетов, вышедших за пределы SLA.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section container">
+        <div class="section-head">
+          <h2>Частые причины задержек</h2>
+        </div>
+        <div class="cards">
+          <article class="card">
+            <h3>Неполные данные</h3>
+            <p>
+              Нет номера заказа, SKU или скриншотов. Тикет возвращается на
+              уточнение и теряет время.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Неправильный приоритет</h3>
+            <p>
+              Критичные кейсы могут потеряться в общей очереди, если приоритет
+              занижен.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Поздняя эскалация</h3>
+            <p>
+              Если техническая проблема не эскалирована вовремя, SLA начинает
+              «гореть».
+            </p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <p>Сделано для наглядного объяснения жизненного цикла тикетов на WB.</p>
+        <a href="#top" class="button">Наверх</a>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
